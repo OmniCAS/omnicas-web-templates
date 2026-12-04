@@ -1,0 +1,23 @@
+{
+  "kicker": "场景二模板 · 算法问题深入",
+  "title": "数论算术原语：原理、复杂度与交互实验",
+  "statement": "围绕**一个核心算法/计算问题**深入展开：从数学定义、复杂度权衡到每个算法的独立原理页与在线试算。\n\n$$\\gcd(a, b) = ax + by, \\qquad a^e \\bmod m \\in [0, m - 1]$$",
+  "about": "顶栏只保留「知识地图 · 算法与选法 · 在线实验」与公开 GitHub 源码直链（不做目录式源码浏览器）；若某算法有 Lean 4 正确性证明，则轻量挂在该算法页底部。",
+  "actions": [
+    {"label": "浏览知识地图 →", "href": "#/contents", "primary": true},
+    {"label": "按条件选法", "href": "#/algorithms"},
+    {"label": "打开在线实验", "href": "#/lab"}
+  ],
+  "standingTitle": "核心复杂度与边界",
+  "standing": [
+    {"figure": "O(log b)", "text": "扩展欧几里得算法只需与输入位数成正比的除法步数，最坏情况出现在相邻 Fibonacci 数。"},
+    {"figure": "O(log e)", "text": "反复平方模幂将指数级乘法压缩到按二进制位扫描，是 RSA、DH 与素性检验的共同底座。"}
+  ],
+  "doorsTitle": "从哪里开始读",
+  "doors": [
+    {"label": "理论基础", "title": "问题定义与复杂度权衡", "text": "理解输入规模（位长）如何决定时间复杂度与工程选法。", "href": "#/read/problem"},
+    {"label": "算法精讲", "title": "欧几里得算法（含几何铺砖图）", "text": "用 252×105 矩形铺正方形直观理解取余不变式，并附步进手算与 Lean 4 对应卡。", "href": "#/algorithm/euclid-gcd"},
+    {"label": "算法精讲", "title": "反复平方模幂（含二进制位扫描图）", "text": "逐位拆解 3¹³ mod 17 的平方与累乘过程，附侧信道坑点提醒。", "href": "#/algorithm/modexp"},
+    {"label": "动手验证", "title": "浏览器 BigInt 交互实验台", "text": "输入任意大整数实时运行并查看每一步余数或二进制位追踪。", "href": "#/lab"}
+  ]
+}

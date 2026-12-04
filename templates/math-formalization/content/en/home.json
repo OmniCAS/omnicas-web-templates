@@ -1,0 +1,19 @@
+{
+  "kicker": "Template 1 · Math Problem & Formalization",
+  "title": "Main Theorem Breakdown & Lean 4 Certification",
+  "statement": "Focused template for auditing **one mathematical problem, conjecture, or paper proof** together with machine-checked Lean 4 verification. Demo theorem (universal property of GCD):\n\n$$\\forall a, b \\in \\mathbb{N},\\quad (\\gcd(a,b) \\mid a \\land \\gcd(a,b) \\mid b) \\land (\\forall d,\\ d \\mid a \\land d \\mid b \\implies d \\mid \\gcd(a,b))$$",
+  "about": "Strictly scoped to four tasks: problem overview, concept & lemma dependency chain, four-state Lean 4 verification board, and paper-number correspondence.",
+  "actions": [
+    {"label": "Proof Dependency Chain →", "href": "#/concepts", "primary": true},
+    {"label": "Lean 4 Board", "href": "#/formalization"},
+    {"label": "Paper Correspondence", "href": "#/papers"}
+  ],
+  "dagTitle": "Proof Dependency Chain (Click any node to read its proof & Lean declaration)",
+  "dagNote": "An arrow A → B strictly means “the proof of B uses A”; node color reflects the verified Lean 4 status.",
+  "readingOrderTitle": "Suggested Audit Path",
+  "readingOrder": [
+    {"step": "1", "title": "Audit Challenge Statements", "text": "Inspect Challenge/Main.lean to confirm the Lean types faithfully match the paper statements."},
+    {"step": "2", "title": "Trace the Proof Chain", "text": "Follow Def 1.1 → Lemma 1.2 → Lemma 1.3 → Theorem 1.4 to inspect every dependency without clutter."},
+    {"step": "3", "title": "Check Axioms & Pending Items", "text": "Verify the comparator axiom whitelist on the Lean 4 board and clearly separate stated-only corollaries."}
+  ]
+}

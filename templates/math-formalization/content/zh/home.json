@@ -1,0 +1,19 @@
+{
+  "kicker": "场景一模板 · 数学问题及形式化",
+  "title": "主定理拆解与 Lean 4 形式化认证",
+  "statement": "本模板服务于**单个数学问题、猜想或论文证明**的深度拆解与 Lean 4 机器核验。示例围绕最大公约数的泛性质：\n\n$$\\forall a, b \\in \\mathbb{N},\\quad (\\gcd(a,b) \\mid a \\land \\gcd(a,b) \\mid b) \\land (\\forall d,\\ d \\mid a \\land d \\mid b \\implies d \\mid \\gcd(a,b))$$",
+  "about": "页面只聚焦四件事：问题总览、概念与定理依赖链、Lean 4 四态认证看板、原论文编号对照。不包含无关的算法实验台或泛化目录。",
+  "actions": [
+    {"label": "查看定理依赖链 →", "href": "#/concepts", "primary": true},
+    {"label": "Lean 4 认证看板", "href": "#/formalization"},
+    {"label": "论文编号对照", "href": "#/papers"}
+  ],
+  "dagTitle": "定理推导依赖链（点击任意节点查看证明与 Lean 声明）",
+  "dagNote": "箭头 A → B 严格表示「证明 B 时直接引用 A」；节点颜色表示该条目的 Lean 4 形式化状态。",
+  "readingOrderTitle": "建议核查路径",
+  "readingOrder": [
+    {"step": "1", "title": "核查独立陈述（Challenge/）", "text": "先确认 Challenge/Main.lean 里的定理类型是否忠实于原论文陈述，不掺杂证明细节。"},
+    {"step": "2", "title": "查看证明依赖链", "text": "沿下方依赖链逐条阅读 Def 1.1 → Lemma 1.2 → Lemma 1.3 → Theorem 1.4，确认无循环依赖。"},
+    {"step": "3", "title": "核查公理与 sorry 边界", "text": "在 Lean 4 看板确认 comparator 允许公理白名单，明确哪些推论仍标为“仅陈述（未证）”。"}
+  ]
+}

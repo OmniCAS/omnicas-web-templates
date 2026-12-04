@@ -1,0 +1,19 @@
+{
+  "intro": "将原论文/文献中的每一条编号陈述与网站概念页、Lean 4 声明及认证状态逐条对齐，便于审稿与复核。",
+  "references": [
+    {
+      "id": "demo-paper",
+      "citation": "示例主文献（替换为你的目标 arXiv 论文、版本号与 DOI）",
+      "url": "https://leanprover-community.github.io/",
+      "checkedAt": "2026-12-04",
+      "note": "编号清单与 Lean Challenge/Main.lean 逐条对齐。"
+    }
+  ],
+  "inventory": [
+    {"paperRef": "Def 1.1", "conceptId": "def-divisibility", "formalizationId": "def-divisibility", "note": "基础定义，写入 Challenge/Main.lean"},
+    {"paperRef": "Lemma 1.2", "conceptId": "lem-mod-decrease", "formalizationId": "lem-mod-decrease", "note": "辅助终止引理，已在 Solution 中证明"},
+    {"paperRef": "Lemma 1.3", "conceptId": "lem-gcd-step", "formalizationId": "lem-gcd-step", "note": "主线核心引理，已通过 comparator 认证"},
+    {"paperRef": "Theorem 1.4", "conceptId": "thm-gcd-universal", "formalizationId": "thm-gcd-universal", "note": "主定理，已通过 comparator 认证"},
+    {"paperRef": "Prop 2.1", "conceptId": "conj-euclid-lemma", "formalizationId": "conj-euclid-lemma", "note": "推论陈述已写入 Lean，证明待补（含 sorry）"}
+  ]
+}

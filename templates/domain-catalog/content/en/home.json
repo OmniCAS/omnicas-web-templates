@@ -1,0 +1,18 @@
+{
+  "kicker": "Template 3 · Domain Knowledge Catalog",
+  "title": "Open Conjectures, Research Problems & Progress Directory",
+  "lead": "Curates open conjectures, benchmark problems, literature provenance, Lean 4 coverage, and computational evidence across a research field. Every entry separates four independent axes so partial evidence is never overstated.",
+  "actions": [
+    {"label": "Browse Full Catalog →", "href": "#/catalog", "primary": true},
+    {"label": "Browse by Topic", "href": "#/topics"},
+    {"label": "Recording Policy", "href": "#/methods"}
+  ],
+  "featuredTitle": "Featured Entries",
+  "axesTitle": "Four Independent Status Axes",
+  "axes": [
+    {"title": "1. Mathematical Status", "text": "Strictly separates Proved, Conditional, and Open without conflating conjecture with theorem."},
+    {"title": "2. Literature Provenance", "text": "Records exact paper locator, version, and last manual inspection date (checkedAt)."},
+    {"title": "3. Lean 4 Coverage", "text": "Tracks certified / proved / stated / none status and links straight to the external Lean repo."},
+    {"title": "4. Computational Evidence", "text": "States exact tested ranges and limits; finite sweeps are never claimed as general proofs."}
+  ]
+}

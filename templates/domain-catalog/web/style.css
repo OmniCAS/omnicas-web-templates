@@ -1,0 +1,22 @@
+/* Template 3 (Domain Knowledge Catalog) specific styles */
+
+.hero-kicker { margin: 0 0 6px; color: var(--accent); font-size: 13px; font-weight: 650; }
+.stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0 26px; }
+.stat-box { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.stat-box strong { display: block; font-family: var(--serif); font-size: 26px; color: var(--accent); }
+.stat-box span { font-size: 13px; color: var(--muted); }
+
+.axis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin: 12px 0 0; font-size: 13.5px; }
+.axis-grid div { padding: 10px 12px; background: var(--surface-2); border-radius: 8px; }
+.axis-grid dt { font-size: 11.5px; font-weight: 650; color: var(--muted); }
+.axis-grid dd { margin: 3px 0 0; }
+
+.entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.entry-head h3 { margin: 0; }
+.entry-head a { color: var(--text); }
+.entry-head a:hover { color: var(--accent); }
+
+@media (max-width: 720px) {
+  .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .axis-grid { grid-template-columns: 1fr; }
+}

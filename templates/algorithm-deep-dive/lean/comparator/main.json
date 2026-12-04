@@ -1,0 +1,5 @@
+{
+  "challenge_module": "Challenge.Main",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "targets": [{"challenge": "AlgoDemo.euclid_gcd_step"}]
+}

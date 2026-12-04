@@ -1,0 +1,51 @@
+/* Template 1 (Math Problem & Lean 4 Formalization) specific styles */
+
+.hero-kicker { margin: 0 0 6px; color: var(--accent); font-size: 13px; font-weight: 650; }
+.hero-statement { padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); font-family: var(--serif); font-size: 17px; margin: 14px 0; }
+.hero-statement p { margin: 0 0 6px; }
+
+.dag-card { margin: 22px 0; padding: 18px 20px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.dag-card h2 { margin: 0 0 6px; font-size: 18px; }
+.dag-card svg { display: block; width: 100%; height: auto; margin: 12px 0; }
+.dag-edge { fill: none; stroke: var(--edge); stroke-width: 1.8; }
+.dag-node { cursor: pointer; }
+.dag-node rect { fill: var(--bg); stroke: var(--edge); stroke-width: 1.6; transition: stroke-width 0.12s, fill 0.12s; }
+.dag-node:hover rect { fill: var(--surface-2); stroke-width: 2.2; }
+.dag-node.st-certified rect { fill: var(--accent-soft); stroke: var(--accent); }
+.dag-node.st-proved rect { fill: color-mix(in srgb, var(--fig-3) 10%, var(--surface)); stroke: var(--fig-3); }
+.dag-node.st-stated rect { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-dasharray: 5 3; }
+.dag-node .dag-ref { fill: var(--muted); font-size: 11px; font-weight: 650; }
+.dag-node .dag-title { fill: var(--text); font-size: 13px; font-weight: 600; }
+.dag-node .dag-st { fill: var(--muted); font-size: 10.5px; }
+
+.dag-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--muted); }
+.dag-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.lg-certified { background: var(--accent); }
+.lg-proved { background: var(--fig-3); }
+.lg-stated { background: var(--accent-2); }
+.lg-planned { background: var(--edge); }
+
+.step-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.step-list li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.step-num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--serif); font-weight: 700; }
+
+.lean-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 20px; }
+.lean-stat { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.lean-stat strong { display: block; font-family: var(--serif); font-size: 26px; color: var(--accent); }
+.lean-stat span { font-size: 13px; color: var(--muted); }
+.lean-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.lean-card-head h3 { margin: 0; }
+.lean-decl-block { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.lean-decl-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; color: var(--muted); }
+.lean-inline-box { margin-top: 28px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
+.lean-inline-box h2 { margin-top: 0; font-size: 18px; }
+
+.dep-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+.dep-box { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.dep-box h3 { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.dep-box ul { margin: 0; padding-left: 18px; }
+
+@media (max-width: 720px) {
+  .lean-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dep-strip { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "omnicas-web-templates",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Three focused, bilingual (ZH/EN) static website templates for OmniCAS research scenarios: math-formalization, algorithm-deep-dive, and domain-catalog.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check:all": "node scripts/check-all.mjs",
+    "create": "node scripts/create-site.mjs",
+    "dev:math": "node templates/math-formalization/scripts/dev.mjs --port 10373",
+    "dev:algo": "node templates/algorithm-deep-dive/scripts/dev.mjs --port 10374",
+    "dev:catalog": "node templates/domain-catalog/scripts/dev.mjs --port 10375"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "omnicas-template-math-formalization",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.0.0" },
+  "scripts": {
+    "formalization": "python3 lean/scripts/export_formalization.py",
+    "check:formalization": "python3 lean/scripts/export_formalization.py --check",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "check": "python3 lean/scripts/export_formalization.py --check && node scripts/check.mjs && node --test scripts/*.test.mjs"
+  }
+}

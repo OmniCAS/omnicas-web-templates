@@ -1,0 +1,23 @@
+{
+  "title": "Algorithm Deep-Dive Template",
+  "parts": [
+    {
+      "id": "theory",
+      "title": "Problem Definition & Selection",
+      "intro": "Establish bit-length cost models and selection criteria before diving into individual methods.",
+      "chapters": [
+        {"kind": "article", "ref": "problem", "title": "Problem Formulation & Core Invariants"},
+        {"kind": "article", "ref": "complexity", "title": "Bit Complexity & Method Trade-Offs"}
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "Core Algorithms",
+      "intro": "Dedicated page per method with concrete mathematical diagrams, derivations, pseudocode, interactive stepper, and direct GitHub source link.",
+      "chapters": [
+        {"kind": "algorithm", "ref": "euclid-gcd", "title": "Extended Euclidean Algorithm (GCD & Bézout)"},
+        {"kind": "algorithm", "ref": "modexp", "title": "Square-and-Multiply Modular Exponentiation"}
+      ]
+    }
+  ]
+}

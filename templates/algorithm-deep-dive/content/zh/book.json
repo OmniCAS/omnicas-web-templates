@@ -1,0 +1,23 @@
+{
+  "title": "算法问题深入模板",
+  "parts": [
+    {
+      "id": "theory",
+      "title": "问题定义与选法边界",
+      "intro": "先界定输入规模、复杂度口径与工程选法原则，再进入具体算法。",
+      "chapters": [
+        {"kind": "article", "ref": "problem", "title": "问题定义与核心不变式"},
+        {"kind": "article", "ref": "complexity", "title": "位复杂度边界与选法对照"}
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "核心算法逐个拆解",
+      "intro": "每个算法配独立页面：具体数学示意图、公式推导、伪代码、步进手算与公开 GitHub 源码直链。",
+      "chapters": [
+        {"kind": "algorithm", "ref": "euclid-gcd", "title": "扩展欧几里得算法（GCD 与 Bézout）"},
+        {"kind": "algorithm", "ref": "modexp", "title": "反复平方模幂算法"}
+      ]
+    }
+  ]
+}

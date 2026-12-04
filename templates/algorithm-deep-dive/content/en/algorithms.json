@@ -1,0 +1,86 @@
+[
+  {
+    "id": "euclid-gcd",
+    "title": "Extended Euclidean Algorithm (GCD & Bézout)",
+    "kind": "Exact Integer Arithmetic",
+    "maturity": "Classical Deterministic",
+    "intuition": "Geometrically, repeatedly cut the largest possible squares from an $a \\times b$ rectangle; the side length of the final square tiling with no remainder is $\\gcd(a, b)$.",
+    "input": "Two non-negative integers $a, b$ (not both zero)",
+    "output": "$g = \\gcd(a, b)$ and integers $(x, y)$ with $ax + by = g$",
+    "conditions": "Works in $\\mathbb{Z}$ or any Euclidean domain; worst case occurs on consecutive Fibonacci numbers.",
+    "githubPath": "lean/Challenge/Main.lean",
+    "labPreset": "gcd",
+    "math": [
+      {
+        "label": "Division-Remainder Invariant",
+        "formula": "\\gcd(a, b) = \\gcd(b, a \\bmod b)",
+        "explanation": "Write $a = qb + r$. Any common divisor of $a, b$ divides $r = a - qb$ and vice versa, leaving the common-divisor set invariant."
+      },
+      {
+        "label": "Lamé Step Bound",
+        "formula": "\\text{steps}(a, b) \\le 5 \\cdot \\lfloor \\log_{10} b \\rfloor + 1",
+        "explanation": "Remainders drop by at least a factor of 2 every two steps, making division count linear in decimal length."
+      }
+    ],
+    "pseudocode": "function extended_gcd(a, b):\n  old_r, r = a, b\n  old_s, s = 1, 0\n  old_t, t = 0, 1\n  while r != 0:\n    q = old_r // r\n    old_r, r = r, old_r - q * r\n    old_s, s = s, old_s - q * s\n    old_t, t = t, old_t - q * t\n  return (old_r, old_s, old_t)",
+    "steps": [
+      {"title": "Initialize state", "body": "Set $(r_0, r_1) = (a, b)$ with linear-combination coefficients $(1, 0)$ and $(0, 1)$."},
+      {"title": "Euclidean reduction", "body": "Compute $q = \\lfloor r_i / r_{i+1} \\rfloor$ and remainder $r_{i+2} = r_i - q r_{i+1} < r_{i+1}$."},
+      {"title": "Track Bézout rows", "body": "Apply identical row reductions to $(s, t)$ maintaining $a s_k + b t_k = r_k$."},
+      {"title": "Return at zero", "body": "When $r_k = 0$, return $r_{k-1} = \\gcd(a, b)$ and its Bézout coefficients."}
+    ],
+    "example": {
+      "input": "Compute $\\gcd(252, 105)$ and its Bézout identity",
+      "walkthrough": [
+        "Step 1: $252 = 2 \\times 105 + 42$ (cut two $105 \\times 105$ squares, leaving $42 \\times 105$).",
+        "Step 2: $105 = 2 \\times 42 + 21$ (cut two $42 \\times 42$ squares, leaving $42 \\times 21$).",
+        "Step 3: $42 = 2 \\times 21 + 0$ (two $21 \\times 21$ squares tile the remainder exactly)."
+      ],
+      "result": "$\\gcd(252, 105) = 21$, with $(-2) \\times 252 + 5 \\times 105 = 21$",
+      "verification": "$-504 + 525 = 21$; $252 = 12 \\times 21$, $105 = 5 \\times 21$, $\\gcd(12, 5) = 1$."
+    },
+    "pitfalls": [
+      "When computing $a^{-1} \\bmod m$, verify $\\gcd(a, m) = 1$ and normalize negative Bézout coefficients into $[0, m - 1]$."
+    ]
+  },
+  {
+    "id": "modexp",
+    "title": "Square-and-Multiply Modular Exponentiation",
+    "kind": "Modular Arithmetic",
+    "maturity": "Classical Deterministic",
+    "intuition": "Scan the binary bits of $e$ from LSB to MSB, squaring the base every round and multiplying into the accumulator whenever the bit is 1.",
+    "input": "Base $a \\ge 0$, exponent $e \\ge 0$, modulus $m \\ge 1$",
+    "output": "$a^e \\bmod m \\in [0, m - 1]$",
+    "conditions": "Works in any associative monoid (modular rings, finite fields, matrices, elliptic-curve groups).",
+    "githubPath": "web/lab.js",
+    "labPreset": "modexp",
+    "math": [
+      {
+        "label": "Binary Bit Product",
+        "formula": "e = \\sum_{i=0}^{k} b_i 2^i \\implies a^e \\equiv \\prod_{b_i = 1} a^{2^i} \\pmod{m}",
+        "explanation": "Repeated squaring produces $a^{2^i} \\bmod m$ in $O(\\log e)$ steps; multiplying the selected powers gives $a^e \\bmod m$."
+      }
+    ],
+    "pseudocode": "function modexp(a, e, m):\n  res = 1 % m\n  base = a % m\n  while e > 0:\n    if (e & 1) == 1:\n      res = (res * base) % m\n    base = (base * base) % m\n    e >>= 1\n  return res",
+    "steps": [
+      {"title": "Initialize", "body": "Set $\\text{res} = 1 \\bmod m$ and $\\text{base} = a \\bmod m$."},
+      {"title": "Select active bit", "body": "If lowest bit $b_i = 1$, update $\\text{res} \\leftarrow (\\text{res} \\cdot \\text{base}) \\bmod m$."},
+      {"title": "Square and shift", "body": "Update $\\text{base} \\leftarrow \\text{base}^2 \\bmod m$ and $e \\leftarrow \\lfloor e / 2 \\rfloor$."},
+      {"title": "Finish", "body": "Return $\\text{res}$ once $e = 0$."}
+    ],
+    "example": {
+      "input": "Compute $3^{13} \\bmod 17$ ($13 = (1101)_2 = 1 + 4 + 8$)",
+      "walkthrough": [
+        "Bit $2^0$ (1): $3^1 \\equiv 3$, multiply in $\\Rightarrow \\text{res} = 3$.",
+        "Bit $2^1$ (0): $3^2 \\equiv 9$, bit is 0 so skip $\\Rightarrow \\text{res} = 3$.",
+        "Bit $2^2$ (1): $3^4 \\equiv 13$, multiply in $\\Rightarrow \\text{res} = 3 \\times 13 \\equiv 5 \\pmod{17}$.",
+        "Bit $2^3$ (1): $3^8 \\equiv 16$, multiply in $\\Rightarrow \\text{res} = 5 \\times 16 \\equiv 12 \\pmod{17}$."
+      ],
+      "result": "$3^{13} \\equiv 12 \\pmod{17}$",
+      "verification": "$3^{13} = 1594323 = 93783 \\times 17 + 12$."
+    },
+    "pitfalls": [
+      "When $e$ is a secret key, a data-dependent `if (e & 1)` branch leaks timing/power side channels; use a constant-time Montgomery ladder."
+    ]
+  }
+]

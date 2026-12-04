@@ -1,0 +1,23 @@
+{
+  "kicker": "Template 2 · Algorithm Deep-Dive",
+  "title": "Number-Theoretic Primitives: Theory, Complexity & Lab",
+  "statement": "Focused template for diving deep into **one algorithmic problem domain**: mathematical foundations, standalone algorithm pages with concrete visual diagrams, and a browser lab.\n\n$$\\gcd(a, b) = ax + by, \\qquad a^e \\bmod m \\in [0, m - 1]$$",
+  "about": "Clean three-item topbar (Map · Methods · Lab) plus a direct public GitHub link (no file-browser clutter). Any Lean 4 correctness proofs mount quietly at the bottom of the relevant algorithm page.",
+  "actions": [
+    {"label": "Knowledge Map →", "href": "#/contents", "primary": true},
+    {"label": "Browse Methods", "href": "#/algorithms"},
+    {"label": "Open Lab", "href": "#/lab"}
+  ],
+  "standingTitle": "Complexity Benchmarks",
+  "standing": [
+    {"figure": "O(log b)", "text": "Extended Euclidean GCD takes division steps linear in bit length; worst case is consecutive Fibonacci numbers."},
+    {"figure": "O(log e)", "text": "Square-and-multiply compresses exponential powers into a single binary scan powering RSA, DH, and primality tests."}
+  ],
+  "doorsTitle": "Where to Start",
+  "doors": [
+    {"label": "Foundations", "title": "Problem Scope & Complexity", "text": "How bit-length governs asymptotic cost and practical method selection.", "href": "#/read/problem"},
+    {"label": "Algorithm Page", "title": "Euclidean GCD (Geometric Tiling)", "text": "See 252×105 tiled into squares down to 21×21, with stepper and optional Lean 4 card.", "href": "#/algorithm/euclid-gcd"},
+    {"label": "Algorithm Page", "title": "Modular Exponentiation (Bit Scan)", "text": "Trace 3¹³ mod 17 bit by bit with constant-time side-channel caveats.", "href": "#/algorithm/modexp"},
+    {"label": "Hands-On", "title": "Browser BigInt Lab", "text": "Test arbitrary-precision integers live and inspect every intermediate step.", "href": "#/lab"}
+  ]
+}

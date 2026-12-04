@@ -1,0 +1,19 @@
+{
+  "intro": "Maps every numbered paper item one-to-one against its concept page, Lean 4 declaration, and verification status.",
+  "references": [
+    {
+      "id": "demo-paper",
+      "citation": "Sample Primary Paper (replace with your target arXiv paper, version, and DOI)",
+      "url": "https://leanprover-community.github.io/",
+      "checkedAt": "2026-12-04",
+      "note": "Numbering aligned one-to-one with Challenge/Main.lean."
+    }
+  ],
+  "inventory": [
+    {"paperRef": "Def 1.1", "conceptId": "def-divisibility", "formalizationId": "def-divisibility", "note": "Base definition in Challenge/Main.lean"},
+    {"paperRef": "Lemma 1.2", "conceptId": "lem-mod-decrease", "formalizationId": "lem-mod-decrease", "note": "Termination helper proved in Solution/Main.lean"},
+    {"paperRef": "Lemma 1.3", "conceptId": "lem-gcd-step", "formalizationId": "lem-gcd-step", "note": "Core inductive lemma certified by comparator"},
+    {"paperRef": "Theorem 1.4", "conceptId": "thm-gcd-universal", "formalizationId": "thm-gcd-universal", "note": "Main theorem certified by comparator"},
+    {"paperRef": "Prop 2.1", "conceptId": "conj-euclid-lemma", "formalizationId": "conj-euclid-lemma", "note": "Statement written in Lean; proof pending (sorry)"}
+  ]
+}

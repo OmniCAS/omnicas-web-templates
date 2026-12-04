@@ -1,0 +1,86 @@
+[
+  {
+    "id": "euclid-gcd",
+    "title": "扩展欧几里得算法（GCD 与 Bézout）",
+    "kind": "精确整数算术",
+    "maturity": "经典确定性算法",
+    "intuition": "几何上，从 $a \\times b$ 矩形里不断切掉尽可能大的正方形；最后恰好无余铺满剩余矩形的小正方形边长，就是 $\\gcd(a, b)$。",
+    "input": "两个非负整数 $a, b$（不全为零）",
+    "output": "$g = \\gcd(a, b)$ 及满足 $ax + by = g$ 的整数 $(x, y)$",
+    "conditions": "任意整数或欧几里得整环；最坏步数出现在相邻 Fibonacci 数上。",
+    "githubPath": "lean/Challenge/Main.lean",
+    "labPreset": "gcd",
+    "math": [
+      {
+        "label": "带余除法不变式",
+        "formula": "\\gcd(a, b) = \\gcd(b, a \\bmod b)",
+        "explanation": "设 $a = qb + r$，任何同时整除 $a, b$ 的数都整除 $r = a - qb$，反之亦然，故公约数集合不变。"
+      },
+      {
+        "label": "Lamé 步数上界",
+        "formula": "\\text{steps}(a, b) \\le 5 \\cdot \\lfloor \\log_{10} b \\rfloor + 1",
+        "explanation": "每两步余数至少缩小一半，总除法步数与十进制位数呈线性关系。"
+      }
+    ],
+    "pseudocode": "function extended_gcd(a, b):\n  old_r, r = a, b\n  old_s, s = 1, 0\n  old_t, t = 0, 1\n  while r != 0:\n    q = old_r // r\n    old_r, r = r, old_r - q * r\n    old_s, s = s, old_s - q * s\n    old_t, t = t, old_t - q * t\n  return (old_r, old_s, old_t)",
+    "steps": [
+      {"title": "初始化余数与系数", "body": "令 $(r_0, r_1) = (a, b)$，同时维护线性组合系数 $(1, 0)$ 与 $(0, 1)$。"},
+      {"title": "带余除法降阶", "body": "算商 $q = \\lfloor r_i / r_{i+1} \\rfloor$ 与新余数 $r_{i+2} = r_i - q r_{i+1} < r_{i+1}$。"},
+      {"title": "同步行变换", "body": "对 $(s, t)$ 施加相同行变换，始终保持 $a s_k + b t_k = r_k$。"},
+      {"title": "余数归零输出", "body": "当 $r_k = 0$ 时返回 $r_{k-1} = \\gcd(a, b)$ 及对应 Bézout 系数。"}
+    ],
+    "example": {
+      "input": "求 $\\gcd(252, 105)$ 与 Bézout 恒等式",
+      "walkthrough": [
+        "第 1 步：$252 = 2 \\times 105 + 42$（切掉两个 $105 \\times 105$ 正方形，剩 $42 \\times 105$）。",
+        "第 2 步：$105 = 2 \\times 42 + 21$（切掉两个 $42 \\times 42$ 正方形，剩 $42 \\times 21$）。",
+        "第 3 步：$42 = 2 \\times 21 + 0$（两个 $21 \\times 21$ 正方形恰好铺满，结束）。"
+      ],
+      "result": "$\\gcd(252, 105) = 21$，且 $(-2) \\times 252 + 5 \\times 105 = 21$",
+      "verification": "$-504 + 525 = 21$；$252 = 12 \\times 21$、$105 = 5 \\times 21$、$\\gcd(12, 5) = 1$。"
+    },
+    "pitfalls": [
+      "求模逆 $a^{-1} \\bmod m$ 前必须先确认 $\\gcd(a, m) = 1$，并把负系数归一化到 $[0, m - 1]$。"
+    ]
+  },
+  {
+    "id": "modexp",
+    "title": "反复平方模幂算法",
+    "kind": "模算术原语",
+    "maturity": "经典确定性算法",
+    "intuition": "把指数 $e$ 写成二进制位，从低位到高位逐位扫描：每一轮底数自平方，遇到比特 1 就乘进累乘器，全程取模 $m$。",
+    "input": "底数 $a \\ge 0$、指数 $e \\ge 0$、模数 $m \\ge 1$",
+    "output": "$a^e \\bmod m \\in [0, m - 1]$",
+    "conditions": "适用于任意结合半群（模整数环、有限域、矩阵群、椭圆曲线标量乘）。",
+    "githubPath": "web/lab.js",
+    "labPreset": "modexp",
+    "math": [
+      {
+        "label": "二进制展开乘积",
+        "formula": "e = \\sum_{i=0}^{k} b_i 2^i \\implies a^e \\equiv \\prod_{b_i = 1} a^{2^i} \\pmod{m}",
+        "explanation": "只需连续平方得到 $a^{2^i} \\bmod m$，再把所有 $b_i = 1$ 对应的项相乘，总运算量仅为 $O(\\log e)$ 次模乘。"
+      }
+    ],
+    "pseudocode": "function modexp(a, e, m):\n  res = 1 % m\n  base = a % m\n  while e > 0:\n    if (e & 1) == 1:\n      res = (res * base) % m\n    base = (base * base) % m\n    e >>= 1\n  return res",
+    "steps": [
+      {"title": "初始化累乘器", "body": "置 $\\text{res} = 1 \\bmod m$、$\\text{base} = a \\bmod m$。"},
+      {"title": "按当前比特决定是否累乘", "body": "若最低位 $b_i = 1$，则 $\\text{res} \\leftarrow (\\text{res} \\cdot \\text{base}) \\bmod m$。"},
+      {"title": "底数平方与指数右移", "body": "$\\text{base} \\leftarrow \\text{base}^2 \\bmod m$，$e \\leftarrow \\lfloor e / 2 \\rfloor$。"},
+      {"title": "扫描完毕输出", "body": "$e = 0$ 时返回 $\\text{res}$。"}
+    ],
+    "example": {
+      "input": "计算 $3^{13} \\bmod 17$（$13 = (1101)_2 = 1 + 4 + 8$）",
+      "walkthrough": [
+        "位 $2^0$（bit=1）：$3^1 \\equiv 3$，累乘进结果 $\\text{res} = 1 \\times 3 = 3$。",
+        "位 $2^1$（bit=0）：$3^2 \\equiv 9$，该位为 0 跳过，$\\text{res} = 3$。",
+        "位 $2^2$（bit=1）：$3^4 \\equiv 9^2 \\equiv 13$，累乘得 $\\text{res} = 3 \\times 13 \\equiv 5 \\pmod{17}$。",
+        "位 $2^3$（bit=1）：$3^8 \\equiv 13^2 \\equiv 16$，累乘得 $\\text{res} = 5 \\times 16 \\equiv 12 \\pmod{17}$。"
+      ],
+      "result": "$3^{13} \\equiv 12 \\pmod{17}$",
+      "verification": "$3^{13} = 1594323 = 93783 \\times 17 + 12$。"
+    },
+    "pitfalls": [
+      "当指数 $e$ 是密码私钥时，条件分支 `if (e & 1)` 会暴露计时与功耗侧信道，生产实现必须改用常时间 Montgomery ladder。"
+    ]
+  }
+]

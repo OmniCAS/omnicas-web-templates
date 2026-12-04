@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "repository": "OmniCAS/math-formalization-demo",
+  "leanDir": "lean",
+  "ref": "main",
+  "toolchain": "leanprover/lean4:v4.16.0",
+  "summary": {
+    "certified": 2,
+    "proved": 2,
+    "stated": 1,
+    "planned": 0
+  },
+  "groups": [
+    {
+      "id": "foundations",
+      "zh": "基础定义与终止引理",
+      "en": "Foundations & Termination"
+    },
+    {
+      "id": "main-chain",
+      "zh": "主定理证明链（Comparator 认证）",
+      "en": "Main Theorem Chain (Certified)"
+    },
+    {
+      "id": "extensions",
+      "zh": "待补推广与后续目标",
+      "en": "Pending Extensions"
+    }
+  ],
+  "items": [
+    {
+      "id": "def-divisibility",
+      "group": "foundations",
+      "kind": "definition",
+      "status": "proved",
+      "paperRef": "Def 1.1",
+      "titleZh": "公约数谓词 IsCommonDivisor",
+      "titleEn": "Common Divisor Predicate (IsCommonDivisor)",
+      "summaryZh": "给出后续所有引理与主定理共同依赖的公约数形式化定义。",
+      "summaryEn": "Formal predicate for common divisors used throughout the proof chain.",
+      "comparator": "",
+      "linkedTargets": [
+        "concept:def-divisibility"
+      ],
+      "lean": [
+        {
+          "name": "MathDemo.IsCommonDivisor",
+          "file": "Challenge/Main.lean",
+          "role": "definition",
+          "keyword": "def",
+          "line": 12,
+          "docstring": "Definition 1.1: Common divisor predicate for two natural numbers.",
+          "statement": "def IsCommonDivisor (d a b : Nat) : Prop",
+          "hasSorry": false
+        }
+      ]
+    },
+    {
+      "id": "lem-mod-decrease",
+      "group": "foundations",
+      "kind": "lemma",
+      "status": "proved",
+      "paperRef": "Lemma 1.2",
+      "titleZh": "余数严格递减（良基归纳基础）",
+      "titleEn": "Strict Remainder Decrease (Well-Founded Base)",
+      "summaryZh": "对 b > 0 有 a mod b < b，为欧几里得归纳提供严格下降度量。",
+      "summaryEn": "Proves a mod b < b for b > 0, giving the strict descent measure for Euclidean induction.",
+      "comparator": "",
+      "linkedTargets": [
+        "concept:lem-mod-decrease"
+      ],
+      "lean": [
+        {
+          "name": "MathDemo.Solution.mod_strict_lt",
+          "file": "Solution/Main.lean",
+          "role": "proof",
+          "keyword": "theorem",
+          "line": 10,
+          "docstring": "Lemma 1.2: Strict remainder decrease guaranteeing termination of Euclidean induction.",
+          "statement": "theorem mod_strict_lt (a b : Nat) (hb : 0 < b) :\n    a % b < b",
+          "hasSorry": false
+        }
+      ]
+    },
+    {
+      "id": "lem-gcd-step",
+      "group": "main-chain",
+      "kind": "lemma",
+      "status": "certified",
+      "paperRef": "Lemma 1.3",
+      "titleZh": "欧几里得步长最大公约数不变式",
+      "titleEn": "Euclidean Step GCD Invariance",
+      "summaryZh": "核心归纳步：gcd(a, b) = gcd(b, a mod b)，已写入 Challenge 并经 comparator 认证。",
+      "summaryEn": "Core induction step gcd(a, b) = gcd(b, a mod b), certified via Challenge and comparator.",
+      "comparator": "comparator/main.json",
+      "linkedTargets": [
+        "concept:lem-gcd-step"
+      ],
+      "lean": [
+        {
+          "name": "MathDemo.gcd_step_invariant",
+          "file": "Challenge/Main.lean",
+          "role": "challenge",
+          "keyword": "theorem",
+          "line": 16,
+          "docstring": "Lemma 1.3: Every Euclidean division step preserves the greatest common divisor.",
+          "statement": "theorem gcd_step_invariant (a b : Nat) :\n    Nat.gcd a b = Nat.gcd b (a % b)",
+          "hasSorry": false
+        },
+        {
+          "name": "MathDemo.Solution.gcd_step_invariant_proof",
+          "file": "Solution/Main.lean",
+          "role": "solution",
+          "keyword": "theorem",
+          "line": 15,
+          "docstring": "Certified proof target for Lemma 1.3.",
+          "statement": "theorem gcd_step_invariant_proof (a b : Nat) :\n    Nat.gcd a b = Nat.gcd b (a % b)",
+          "hasSorry": false
+        }
+      ]
+    },
+    {
+      "id": "thm-gcd-universal",
+      "group": "main-chain",
+      "kind": "theorem",
+      "status": "certified",
+      "paperRef": "Theorem 1.4",
+      "titleZh": "最大公约数的泛性质（主定理）",
+      "titleEn": "Universal Property of GCD (Main Theorem)",
+      "summaryZh": "证明 gcd(a, b) 既是公约数，又能被任意其他公约数整除；已纳入 comparator 认证目标。",
+      "summaryEn": "Proves gcd(a, b) is a common divisor divisible by every other common divisor; certified by comparator.",
+      "comparator": "comparator/main.json",
+      "linkedTargets": [
+        "concept:thm-gcd-universal"
+      ],
+      "lean": [
+        {
+          "name": "MathDemo.gcd_universal_property",
+          "file": "Challenge/Main.lean",
+          "role": "challenge",
+          "keyword": "theorem",
+          "line": 22,
+          "docstring": "Theorem 1.4 (Main Theorem): Bézout's identity for natural numbers —\nfor all `a, b`, `gcd(a, b)` divides both `a` and `b` and any common divisor divides `gcd(a, b)`.",
+          "statement": "theorem gcd_universal_property (a b : Nat) :\n    IsCommonDivisor (Nat.gcd a b) a b ∧\n    ∀ d : Nat, IsCommonDivisor d a b → d ∣ Nat.gcd a b",
+          "hasSorry": false
+        },
+        {
+          "name": "MathDemo.Solution.gcd_universal_property_proof",
+          "file": "Solution/Main.lean",
+          "role": "solution",
+          "keyword": "theorem",
+          "line": 20,
+          "docstring": "Certified proof target for Theorem 1.4.",
+          "statement": "theorem gcd_universal_property_proof (a b : Nat) :\n    MathDemo.IsCommonDivisor (Nat.gcd a b) a b ∧\n    ∀ d : Nat, MathDemo.IsCommonDivisor d a b → d ∣ Nat.gcd a b",
+          "hasSorry": false
+        }
+      ]
+    },
+    {
+      "id": "conj-euclid-lemma",
+      "group": "extensions",
+      "kind": "theorem",
+      "status": "stated",
+      "paperRef": "Prop 2.1",
+      "titleZh": "互素整除推论（陈述已定、Lean 证明待补）",
+      "titleEn": "Coprime Divisibility Corollary (Stated, Proof Pending)",
+      "summaryZh": "演示仅完成陈述（证明体含 sorry）的条目：导出器严格阻止将其标为 proved 或 certified。",
+      "summaryEn": "Demonstrates a stated-only target containing sorry; extractor strictly prevents marking it proved or certified.",
+      "comparator": "",
+      "linkedTargets": [
+        "concept:conj-euclid-lemma"
+      ],
+      "lean": [
+        {
+          "name": "MathDemo.sample_pending_extension",
+          "file": "Challenge/Main.lean",
+          "role": "statement",
+          "keyword": "theorem",
+          "line": 31,
+          "docstring": "Conjecture 2.1 (Stated-only demo): Example pending extension statement;\ncontains `sorry` so the extractor strictly forbids marking it `proved` or `certified`.",
+          "statement": "theorem sample_pending_extension (a b c : Nat) (h : Nat.gcd a b = 1) :\n    a ∣ b * c → a ∣ c",
+          "hasSorry": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "toolchain": "leanprover/lean4:v4.16.0",
+  "groups": [{"id": "algo-specs", "zh": "算法不变式", "en": "Algorithm Invariants"}],
+  "items": [
+    {
+      "id": "euclid-step",
+      "group": "algo-specs",
+      "kind": "theorem",
+      "status": "certified",
+      "paperRef": "Invariant",
+      "titleZh": "欧几里得步长不变式（Lean 4 已认证）",
+      "titleEn": "Euclidean Step Invariance (Lean 4 Certified)",
+      "summaryZh": "验证每一步取余操作严格保持 gcd(a, b) 不变。",
+      "summaryEn": "Verifies that every remainder step preserves gcd(a, b).",
+      "comparator": "comparator/main.json",
+      "linkedTargets": ["algorithm:euclid-gcd"],
+      "lean": [
+        {"name": "AlgoDemo.euclid_gcd_step", "file": "Challenge/Main.lean", "role": "challenge"}
+      ]
+    }
+  ]
+}

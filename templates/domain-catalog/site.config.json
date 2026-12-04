@@ -1,0 +1,18 @@
+{
+  "template": "domain-catalog",
+  "slug": "domain-catalog-demo",
+  "repository": "OmniCAS/domain-catalog-demo",
+  "checkedAt": "2026-12-04",
+  "brand": {
+    "zh": {
+      "name": "领域知识整理汇总模板",
+      "subtitle": "开放问题 · 文献追踪 · 四维状态目录",
+      "footer": "OmniCAS · 领域知识整理汇总模板"
+    },
+    "en": {
+      "name": "Domain Catalog Template",
+      "subtitle": "Open Problems · Literature Provenance · Four-Axis Status",
+      "footer": "OmniCAS · Domain Knowledge Catalog Template"
+    }
+  }
+}

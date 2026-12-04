@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.Main",
+  "solution_module": "Solution.Main",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "targets": [
+    {
+      "challenge": "MathDemo.gcd_step_invariant",
+      "solution": "MathDemo.Solution.gcd_step_invariant_proof"
+    },
+    {
+      "challenge": "MathDemo.gcd_universal_property",
+      "solution": "MathDemo.Solution.gcd_universal_property_proof"
+    }
+  ]
+}

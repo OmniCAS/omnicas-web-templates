@@ -1,0 +1,72 @@
+[
+  {
+    "id": "def-divisibility",
+    "ref": "Def 1.1",
+    "kind": "definition",
+    "layer": 0,
+    "title": "公约数谓词",
+    "summary": "定义自然数 d 同时整除 a 与 b 的谓词 IsCommonDivisor(d, a, b)。",
+    "dependsOn": [],
+    "statement": "对自然数 $d, a, b \\in \\mathbb{N}$，称 $d$ 是 $a$ 与 $b$ 的公约数，当且仅当 $d \\mid a$ 且 $d \\mid b$。",
+    "intuition": "把“公约数”抽成独立谓词，能让主定理的泛性质陈述与 Lean 里的 Challenge 类型保持一字不差的对应。",
+    "example": "$d = 21$ 满足 $21 \\mid 252$（$252 = 12 \\times 21$）且 $21 \\mid 105$（$105 = 5 \\times 21$），因此 $21$ 是 $(252, 105)$ 的公约数。",
+    "role": "作为全链条的基础定义，被 Lemma 1.3 与主定理 Theorem 1.4 直接引用。",
+    "source": "Euclid Elements Book VII, Def. 12；对应 `Challenge/Main.lean`。"
+  },
+  {
+    "id": "lem-mod-decrease",
+    "ref": "Lemma 1.2",
+    "kind": "lemma",
+    "layer": 0,
+    "title": "余数严格递减",
+    "summary": "当 b > 0 时有 a mod b < b，保证欧几里得归纳良基终止。",
+    "dependsOn": [],
+    "statement": "对任意 $a, b \\in \\mathbb{N}$，若 $b > 0$，则 $a \\bmod b < b$。",
+    "intuition": "递归定义或强归纳需要一个严格递减的自然数度量；余数严格小于除数保证了有限步必达 $b = 0$。",
+    "example": "$252 \\bmod 105 = 42 < 105$，$105 \\bmod 42 = 21 < 42$，$42 \\bmod 21 = 0 < 21$。",
+    "role": "支撑 Lemma 1.3 与 Theorem 1.4 中的良基归纳终止性。",
+    "source": "带余除法基本性质；对应 `Solution/Main.lean`。"
+  },
+  {
+    "id": "lem-gcd-step",
+    "ref": "Lemma 1.3",
+    "kind": "lemma",
+    "layer": 1,
+    "title": "欧几里得步长不变式",
+    "summary": "证明单步取余不改变最大公约数：gcd(a, b) = gcd(b, a mod b)。",
+    "dependsOn": ["def-divisibility", "lem-mod-decrease"],
+    "statement": "对任意 $a, b \\in \\mathbb{N}$，有 $\\gcd(a, b) = \\gcd(b, a \\bmod b)$。",
+    "intuition": "写 $a = qb + r$，公约数在线性组合下封闭，因此 $(a, b)$ 与 $(b, r)$ 的公约数集合完全重合。",
+    "example": "$\\gcd(252, 105) = \\gcd(105, 42) = \\gcd(42, 21) = \\gcd(21, 0) = 21$。",
+    "role": "承上启下的核心引理，把原问题归约到更小规模的对，直接推出主定理 Theorem 1.4。",
+    "source": "Euclid Elements VII.2；已纳入 `comparator/main.json` 认证。"
+  },
+  {
+    "id": "thm-gcd-universal",
+    "ref": "Theorem 1.4",
+    "kind": "theorem",
+    "layer": 2,
+    "title": "最大公约数泛性质（主定理）",
+    "summary": "gcd(a, b) 既是公约数，又被一切公约数整除（整除偏序下的最大下界）。",
+    "dependsOn": ["lem-gcd-step"],
+    "statement": "对任意 $a, b \\in \\mathbb{N}$：$\\gcd(a, b)$ 是 $(a, b)$ 的公约数，且对任意公约数 $d$ 均有 $d \\mid \\gcd(a, b)$。",
+    "intuition": "这条性质唯一刻画了整除格中的最大下界（meet），也是整环中唯一分解与 Bézout 恒等式的理论入口。",
+    "example": "$(252, 105)$ 的全体公约数为 $\\{1, 3, 7, 21\\}$，它们全部整除 $\\gcd(252, 105) = 21$。",
+    "role": "本示例站点的核心主定理，完整通过 Lean 4 + comparator 认证。",
+    "source": "对应 `Challenge/Main.lean` 与 `comparator/main.json`。"
+  },
+  {
+    "id": "conj-euclid-lemma",
+    "ref": "Prop 2.1",
+    "kind": "theorem",
+    "layer": 2,
+    "title": "互素整除推论（待补证明）",
+    "summary": "若 gcd(a, b) = 1 且 a | bc，则 a | c；演示“仅陈述（未证）”在依赖链中的显示方式。",
+    "dependsOn": ["lem-gcd-step"],
+    "statement": "设 $a, b, c \\in \\mathbb{N}$ 满足 $\\gcd(a, b) = 1$ 且 $a \\mid bc$，则 $a \\mid c$。",
+    "intuition": "在主定理之外，故意保留一条 Lean 证明体为 `sorry` 的后续推论，展示如何诚实区分“已认证主线”与“待完成分支”。",
+    "example": "$\\gcd(5, 12) = 1$ 且 $5 \\mid 12 \\times 15 = 180$，确实有 $5 \\mid 15$。",
+    "role": "下游推论（Euclid 引理）；目前在 Lean 中仅完成陈述，状态严格标为“仅陈述（未证）”。",
+    "source": "Euclid Elements VII.30；对应 `Challenge/Main.lean`（含 sorry）。"
+  }
+]

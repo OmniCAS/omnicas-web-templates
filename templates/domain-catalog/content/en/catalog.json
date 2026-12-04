@@ -1,0 +1,64 @@
+{
+  "topics": [
+    {"id": "hecke-coxeter", "name": "Hecke Algebras & Coxeter Groups", "desc": "Conjectures and theorems on Lusztig’s a-function, Kazhdan–Lusztig bases, and cell structures."},
+    {"id": "lie-superalgebras", "name": "Lie Superalgebras & Representation Theory", "desc": "Odd singular vectors of Verma modules, character formulas, and categorical equivalences."},
+    {"id": "analytic-nt", "name": "Analytic & Computational Number Theory", "desc": "Smooth numbers in short intervals, zero-density estimates, and factoring complexity barriers."}
+  ],
+  "entries": [
+    {
+      "id": "lusztig-sharp-bound",
+      "topic": "hecke-coxeter",
+      "title": "Lusztig’s Sharp Bound for Finite-Rank Coxeter Groups (Conjecture 13.4)",
+      "statement": "For every positively weighted Coxeter group $(W, S, L)$ of finite rank, the Hecke algebra structure constant degrees satisfy the sharp bound $N_L(W) = \\max_I L(w_I)$ over finite parabolic subgroups $W_I$.",
+      "background": "Conjectured by Lusztig (2003); boundedness was proved by Chen–Hu (2026) and the sharp bound has been proved and certified in Lean 4.",
+      "mathStatus": "proved",
+      "literature": "Lusztig (2003) Conj. 13.4; Chen–Hu arXiv:2503.06432v10 (Invent. Math. 2026)",
+      "leanStatus": "certified",
+      "leanNote": "Challenge/Sharp.lean certified by comparator (zero sorry).",
+      "leanUrl": "https://github.com/OmniCAS/lusztig-a-function",
+      "computeStatus": "Verified structure-constant examples across low-rank affine & hyperbolic groups.",
+      "checkedAt": "2026-12-04",
+      "projectSite": "https://lusztig-a.lookeng.cn/"
+    },
+    {
+      "id": "odd-singular-vectors",
+      "topic": "lie-superalgebras",
+      "title": "Odd Singular Vectors of Verma Modules (LLW Conjecture 8)",
+      "statement": "Explicit construction and existence criteria for odd-root singular vectors in Verma modules of basic classical Lie superalgebras.",
+      "background": "Combines symbolic computation checks with Lean 4 formalization in a dedicated OmniCAS project folio.",
+      "mathStatus": "proved",
+      "literature": "LLW Conjecture 8 (see linked project folio bibliography)",
+      "leanStatus": "certified",
+      "leanNote": "Core statements formalized and certified in the linked repository.",
+      "leanUrl": "https://github.com/OmniCAS/odd-singular-vector",
+      "computeStatus": "Explicit SageMath checks across low-rank families.",
+      "checkedAt": "2026-12-04",
+      "projectSite": "https://odd-singular-vector.lookeng.cn/"
+    },
+    {
+      "id": "short-interval-smoothness",
+      "topic": "analytic-nt",
+      "title": "Short-Interval (Hasse Interval) Smoothness Conjecture for ECM",
+      "statement": "For large primes $p$, the density of $B$-smooth integers in $[p + 1 - 2\\sqrt{p},\\ p + 1 + 2\\sqrt{p}]$ matches the global Dickman $\\rho(u)$ density in $[1, p]$.",
+      "background": "Would upgrade Lenstra’s ECM $L_p[1/2, \\sqrt{2}]$ runtime from heuristic to unconditional theorem; remains a literature-only open problem.",
+      "mathStatus": "open",
+      "literature": "Lenstra (1987) Ann. of Math. 126; Granville (2008) Smooth Numbers Survey",
+      "leanStatus": "none",
+      "leanNote": "Literature-only open problem; no Lean 4 formalization repo yet.",
+      "leanUrl": "",
+      "computeStatus": "Extensive ECM curve statistics agree with the heuristic, without constituting a proof.",
+      "checkedAt": "2026-12-04",
+      "projectSite": "https://int-fac.lookeng.cn/"
+    }
+  ],
+  "methods": [
+    {"title": "Proved vs. Conditional vs. Open", "body": "Mark “Proved” only when a complete, inspectable proof exists; results relying on GRH or unproved heuristics are marked “Conditional”; all others remain “Open”."},
+    {"title": "Honest Lean 4 Reporting", "body": "A Lean certificate covers strictly the Challenge statements it checks—nothing broader. Literature-only entries require no repository; simply record exact paper version and checkedAt date."},
+    {"title": "Adding an Entry", "body": "Add a matching id in both content/zh/catalog.json and content/en/catalog.json, then run npm run check to verify bilingual parity and required fields."}
+  ],
+  "projects": [
+    {"name": "Integer Factorization Lab", "url": "https://int-fac.lookeng.cn/", "repo": "https://github.com/OmniCAS/integer-factorization-lab", "desc": "Algorithm deep-dive site: 35 method guides, 18 theory chapters, interactive lab."},
+    {"name": "Cryptography Lab", "url": "https://crypt.lookeng.cn/", "repo": "https://github.com/OmniCAS/cryptography-lab", "desc": "Algorithm deep-dive site: 4-domain knowledge map, 12 primitives, 12 browser labs."},
+    {"name": "Lusztig a-Function Formalization", "url": "https://lusztig-a.lookeng.cn/", "repo": "https://github.com/OmniCAS/lusztig-a-function", "desc": "Math formalization site: proof breakdown and Lean 4 sharp-bound certification."}
+  ]
+}

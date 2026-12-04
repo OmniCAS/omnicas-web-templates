@@ -1,0 +1,22 @@
+{
+  "template": "math-formalization",
+  "slug": "math-formalization-demo",
+  "repository": "OmniCAS/math-formalization-demo",
+  "checkedAt": "2026-12-04",
+  "brand": {
+    "zh": {
+      "name": "数学问题与形式化模板",
+      "subtitle": "证明拆解 · 定理依赖链 · Lean 4 认证",
+      "footer": "OmniCAS · 数学问题及形式化模板"
+    },
+    "en": {
+      "name": "Math Formalization Template",
+      "subtitle": "Proof Breakdown · Dependency DAG · Lean 4 Certification",
+      "footer": "OmniCAS · Math Problem & Formalization Template"
+    }
+  },
+  "lean": {
+    "dir": "lean",
+    "defaultBranch": "main"
+  }
+}

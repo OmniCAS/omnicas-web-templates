@@ -1,0 +1,64 @@
+{
+  "topics": [
+    {"id": "hecke-coxeter", "name": "Hecke 代数与 Coxeter 群", "desc": "围绕 Lusztig a-函数、Kazhdan–Lusztig 基与胞腔结构的猜想与定理。"},
+    {"id": "lie-superalgebras", "name": "李超代数与表示论", "desc": "Verma 模奇异向量、特征标公式与范畴等价问题。"},
+    {"id": "analytic-nt", "name": "解析与计算数论", "desc": "光滑数分布、零点密度与整数分解复杂度边界相关的开放问题。"}
+  ],
+  "entries": [
+    {
+      "id": "lusztig-sharp-bound",
+      "topic": "hecke-coxeter",
+      "title": "Lusztig a-函数与有限秩 Coxeter 群的紧上界（Conjecture 13.4）",
+      "statement": "对任意有限秩正权 Coxeter 群 $(W, S, L)$，Hecke 代数结构常数的次数满足紧上界 $N_L(W) = \\max_{I} L(w_I)$（取遍所有有限抛物子群 $W_I$）。",
+      "background": "Lusztig（2003）提出有限秩 Coxeter 群的 a-函数有界性猜想；Chen–Hu（2026）证明了有界性，后续给出了紧上界证明并在 Lean 4 中完成认证。",
+      "mathStatus": "proved",
+      "literature": "Lusztig (2003) Conj. 13.4；Chen–Hu arXiv:2503.06432v10 (Invent. Math. 2026)",
+      "leanStatus": "certified",
+      "leanNote": "Challenge/Sharp.lean 已通过 comparator 认证（不含 sorry）。",
+      "leanUrl": "https://github.com/OmniCAS/lusztig-a-function",
+      "computeStatus": "在低秩仿射与双曲 Coxeter 群上完成结构常数核对。",
+      "checkedAt": "2026-12-04",
+      "projectSite": "https://lusztig-a.lookeng.cn/"
+    },
+    {
+      "id": "odd-singular-vectors",
+      "topic": "lie-superalgebras",
+      "title": "Verma 模的奇奇异向量公式（LLW Conjecture 8）",
+      "statement": "刻画一类基本经典李超代数 Verma 模中对应奇根的奇异向量显式构造与存在条件。",
+      "background": "结合符号计算验证与 Lean 4 形式化，将原猜想中的关键情形整理成独立研究专题站。",
+      "mathStatus": "proved",
+      "literature": "LLW Conjecture 8（详见关联专题站文献表）",
+      "leanStatus": "certified",
+      "leanNote": "核心陈述已在独立专题仓库中完成 Lean 4 形式化与认证。",
+      "leanUrl": "https://github.com/OmniCAS/odd-singular-vector",
+      "computeStatus": "SageMath 显式算例覆盖低秩系列验证。",
+      "checkedAt": "2026-12-04",
+      "projectSite": "https://odd-singular-vector.lookeng.cn/"
+    },
+    {
+      "id": "short-interval-smoothness",
+      "topic": "analytic-nt",
+      "title": "短区间（Hasse 区间）光滑数密度猜想（ECM 严格化瓶颈）",
+      "statement": "对大素数 $p$，区间 $[p + 1 - 2\\sqrt{p},\\ p + 1 + 2\\sqrt{p}]$ 内的 $B$-光滑整数比例应与全局 $[1, p]$ 的 Dickman $\\rho(u)$ 渐近一致。",
+      "background": "若该猜想成立，Lenstra 椭圆曲线分解法（ECM）的 $L_p[1/2, \\sqrt{2}]$ 复杂度将从启发式升级为无条件严格定理；目前仍是纯文献开放问题。",
+      "mathStatus": "open",
+      "literature": "Lenstra (1987) Ann. of Math. 126；Granville (2008) Smooth Numbers Survey",
+      "leanStatus": "none",
+      "leanNote": "纯文献开放问题，尚无 Lean 4 形式化仓库。",
+      "leanUrl": "",
+      "computeStatus": "大量 ECM 工程实践与随机曲线统计与启发式高度吻合，但不构成证明。",
+      "checkedAt": "2026-12-04",
+      "projectSite": "https://int-fac.lookeng.cn/"
+    }
+  ],
+  "methods": [
+    {"title": "何时标记为「数学已证」与「开放猜想」", "body": "只有存在公开可查阅、经完整审阅或机器核验的证明时才标为「数学已证」；仅依赖 GRH 或未证启发式的结论标为「条件结果」；其余一律标为「开放猜想」。"},
+    {"title": "Lean 4 覆盖的诚实口径", "body": "Lean 证书只代表它实际认证的那个 Challenge 语句，不自动外推到整篇论文或未覆盖情形。纯文献条目允许 Lean 状态为「未形式化」，只需注明文献版本与核查日期。"},
+    {"title": "如何新增一条条目", "body": "在 content/zh/catalog.json 与 content/en/catalog.json 中同步新增同一 id 的对象，运行 npm run check 校验双语对称与必填字段即可。"}
+  ],
+  "projects": [
+    {"name": "整数分解实验室", "url": "https://int-fac.lookeng.cn/", "repo": "https://github.com/OmniCAS/integer-factorization-lab", "desc": "算法深入型独立站：35 个算法/素性页、18 篇理论章、在线实验。"},
+    {"name": "密码学知识库", "url": "https://crypt.lookeng.cn/", "repo": "https://github.com/OmniCAS/cryptography-lab", "desc": "算法深入型独立站：4 领域知识地图、12 算法与 12 浏览器交互实验。"},
+    {"name": "Lusztig a-函数形式化站", "url": "https://lusztig-a.lookeng.cn/", "repo": "https://github.com/OmniCAS/lusztig-a-function", "desc": "数学问题及形式化独立站：论文证明拆解与 Lean 4 紧上界认证。"}
+  ]
+}

@@ -1,0 +1,99 @@
+/* Template 2 (Algorithm Deep-Dive) specific styles */
+
+.page.home { max-width: 920px; display: grid; gap: 32px; padding-top: 30px; }
+.home-kicker { margin: 0 0 6px; color: var(--accent); font-size: 13px; font-weight: 650; }
+.home-statement { padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); font-family: var(--serif); font-size: 17px; margin: 12px 0; }
+.home-statement p { margin: 0 0 6px; }
+.home-standing { padding: 18px 22px; background: var(--surface-2); border-radius: var(--radius); }
+.home-standing h2 { margin: 0 0 12px; font-family: var(--sans); font-size: 12.5px; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+.home-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 26px; margin: 0; }
+.home-facts div { display: grid; grid-template-columns: minmax(5.6em, max-content) minmax(0, 1fr); gap: 14px; align-items: baseline; }
+.home-facts dt { font-family: var(--serif); font-size: 20px; font-weight: 650; color: var(--accent); white-space: nowrap; }
+.home-facts dd { margin: 0; font-size: 14px; }
+.home-title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 22px; }
+.home-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.home-door { display: grid; gap: 4px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
+.home-door:hover { border-color: var(--accent); box-shadow: var(--shadow); text-decoration: none; }
+.home-door-label { color: var(--accent-2); font-size: 12px; font-weight: 650; }
+.home-door strong { font-family: var(--serif); font-size: 18px; }
+.home-door-text { color: var(--muted); font-size: 14px; }
+
+/* Three-column book reading layout */
+.page.book-layout { max-width: 1420px; display: grid; grid-template-columns: 244px minmax(0, 1fr) 216px; gap: 28px; align-items: start; }
+.page.book-layout.wide { grid-template-columns: 244px minmax(0, 1fr); }
+.page.book-layout.wide.no-toc, .page.book-layout.no-toc { max-width: 1180px; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.book-main { min-width: 0; }
+.book-main > .book-body { max-width: 840px; }
+.book-layout.wide .book-main > .book-body, .book-layout.no-toc .book-main > .book-body { max-width: none; }
+.book-left, .book-right { position: sticky; top: 72px; max-height: calc(100vh - 86px); overflow-y: auto; font-size: 13.5px; line-height: 1.45; }
+.book-toc ol { margin: 0; padding: 0; list-style: none; }
+.book-toc a { display: grid; grid-template-columns: 1.9em minmax(0, 1fr); padding: 4px 8px; border-radius: 6px; color: var(--text); }
+.book-toc a:hover { background: var(--surface-2); text-decoration: none; }
+.book-toc a.current { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.book-toc-intro { display: block !important; font-weight: 600; margin-bottom: 6px; }
+.book-part { margin-top: 12px; }
+.book-part > summary { padding: 3px 8px; color: var(--muted); font-size: 12px; font-weight: 650; cursor: pointer; }
+.book-part > summary a { display: inline; padding: 0; color: inherit; }
+.book-part > summary a:hover { background: none; color: var(--text); }
+.book-num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.book-toc-button { display: none; margin-bottom: 12px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; }
+.book-right h4 { margin: 0 0 6px; color: var(--muted); font-size: 12px; font-weight: 650; text-transform: uppercase; }
+.book-links { margin: 0; padding: 0; list-style: none; }
+.book-links li { margin: 4px 0; }
+.book-links a { color: var(--muted); font-size: 13px; }
+.book-links a:hover { color: var(--accent); }
+.book-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
+.book-pager a { display: block; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); max-width: 48%; }
+.book-pager a:hover { border-color: var(--accent); text-decoration: none; }
+.book-pager small { display: block; color: var(--muted); font-size: 12px; }
+.book-pager .next { margin-left: auto; text-align: right; }
+
+/* Concrete mathematical diagrams */
+.math-fig { margin: 16px 0; padding: 16px 18px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.math-fig svg { display: block; width: 100%; height: auto; }
+.math-fig figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.math-fig .dim-line { stroke: var(--edge); stroke-width: 1.2; }
+.math-fig .dim-txt { fill: var(--muted); font-size: 12px; }
+.math-fig .tile-1 { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.math-fig .tile-2 { fill: color-mix(in srgb, var(--fig-3) 14%, var(--surface)); stroke: var(--fig-3); stroke-width: 1.5; }
+.math-fig .tile-3 { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 1.8; }
+.math-fig .tile-lbl { fill: var(--text); font-size: 13.5px; font-weight: 650; }
+.math-fig .tile-sub { fill: var(--text); font-size: 12px; }
+.math-fig .tile-gcd { fill: var(--accent-2); font-size: 13px; font-weight: 700; }
+.math-fig .cell-head { fill: var(--surface-2); stroke: var(--line); stroke-width: 1; }
+.math-fig .cell-mid { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
+.math-fig .bit-on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
+.math-fig .bit-off { fill: var(--surface-2); stroke: var(--line); stroke-width: 1; opacity: 0.65; }
+
+/* Algorithm sections, stepper, optional Lean card, and Lab */
+.ch-section { margin: 26px 0; }
+.pseudocode-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.pseudocode-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.pseudocode-card pre { margin: 0; border: 0; border-radius: 0; }
+.ch-facts { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 14px; margin: 10px 0; }
+.ch-facts dt { color: var(--muted); font-weight: 600; }
+.ch-facts dd { margin: 0; }
+.ch-example { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.stepper-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.stepper-status { margin-left: auto; color: var(--muted); font-size: 13px; }
+.stepper-list li { padding: 6px 10px; border-left: 3px solid transparent; border-radius: 6px; margin: 4px 0; }
+.stepper-list li.stepper-active { background: var(--surface); border-left-color: var(--accent); font-weight: 550; }
+.stepper-list li.stepper-pending { opacity: 0.4; }
+.lean-inline-box { margin-top: 28px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
+.lean-inline-box h2 { margin-top: 0; font-size: 17px; }
+
+.lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 16px; }
+.lab-panel { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.lab-panel label { display: grid; gap: 4px; margin: 10px 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+.lab-panel input, .lab-panel select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--text); font-family: var(--mono); }
+.lab-output-box { padding: 12px 14px; border-radius: 8px; background: var(--surface-2); font-family: var(--mono); font-size: 13.5px; word-break: break-all; }
+
+@media (max-width: 1180px) { .page.book-layout { grid-template-columns: 220px minmax(0, 1fr); } .book-right { display: none; } }
+@media (max-width: 900px) {
+  .page.book-layout, .page.book-layout.wide { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .book-left { display: none; }
+  .book-toc-button { display: inline-flex; }
+  .book-layout.toc-open .book-left { display: block; position: fixed; top: var(--topbar-h); bottom: 0; left: 0; z-index: 40; width: min(300px, 86vw); padding: 14px 12px; background: var(--surface); border-right: 1px solid var(--line); }
+  .home-facts, .home-doors, .lab-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) { .home-facts div, .ch-facts { grid-template-columns: 1fr; gap: 3px; } }

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "def-divisibility",
+    "ref": "Def 1.1",
+    "kind": "definition",
+    "layer": 0,
+    "title": "Common Divisor Predicate",
+    "summary": "Defines IsCommonDivisor(d, a, b) stating that d divides both a and b.",
+    "dependsOn": [],
+    "statement": "For $d, a, b \\in \\mathbb{N}$, $d$ is a common divisor of $a$ and $b$ iff $d \\mid a$ and $d \\mid b$.",
+    "intuition": "Isolating this predicate keeps the Challenge theorem signature one-to-one with the paper wording.",
+    "example": "$d = 21$ satisfies $21 \\mid 252$ ($12 \\times 21$) and $21 \\mid 105$ ($5 \\times 21$).",
+    "role": "Base definition cited directly by Lemma 1.3 and Main Theorem 1.4.",
+    "source": "Euclid’s Elements VII, Def. 12; `Challenge/Main.lean`."
+  },
+  {
+    "id": "lem-mod-decrease",
+    "ref": "Lemma 1.2",
+    "kind": "lemma",
+    "layer": 0,
+    "title": "Strict Remainder Decrease",
+    "summary": "Proves a mod b < b for b > 0, giving the well-founded termination measure.",
+    "dependsOn": [],
+    "statement": "For all $a, b \\in \\mathbb{N}$, if $b > 0$ then $a \\bmod b < b$.",
+    "intuition": "Strong induction requires a strictly decreasing natural-number measure to guarantee reaching the base case $b = 0$.",
+    "example": "$252 \\bmod 105 = 42 < 105$, $105 \\bmod 42 = 21 < 42$, $42 \\bmod 21 = 0 < 21$.",
+    "role": "Supplies the termination measure for Lemma 1.3 and Theorem 1.4.",
+    "source": "Euclidean division; `Solution/Main.lean`."
+  },
+  {
+    "id": "lem-gcd-step",
+    "ref": "Lemma 1.3",
+    "kind": "lemma",
+    "layer": 1,
+    "title": "Euclidean Step Invariance",
+    "summary": "Shows each remainder step preserves gcd: gcd(a, b) = gcd(b, a mod b).",
+    "dependsOn": ["def-divisibility", "lem-mod-decrease"],
+    "statement": "For all $a, b \\in \\mathbb{N}$, $\\gcd(a, b) = \\gcd(b, a \\bmod b)$.",
+    "intuition": "Writing $a = qb + r$, common divisors are preserved under integer linear combinations, so $(a, b)$ and $(b, r)$ share identical common divisors.",
+    "example": "$\\gcd(252, 105) = \\gcd(105, 42) = \\gcd(42, 21) = \\gcd(21, 0) = 21$.",
+    "role": "Key inductive bridge reducing $(a, b)$ to a smaller pair and feeding directly into Theorem 1.4.",
+    "source": "Euclid’s Elements VII.2; certified in `comparator/main.json`."
+  },
+  {
+    "id": "thm-gcd-universal",
+    "ref": "Theorem 1.4",
+    "kind": "theorem",
+    "layer": 2,
+    "title": "Universal Property of GCD (Main Theorem)",
+    "summary": "gcd(a, b) is a common divisor divisible by every other common divisor.",
+    "dependsOn": ["lem-gcd-step"],
+    "statement": "For all $a, b \\in \\mathbb{N}$, $\\gcd(a, b)$ is a common divisor of $a, b$, and every common divisor $d$ satisfies $d \\mid \\gcd(a, b)$.",
+    "intuition": "Uniquely characterizes $\\gcd(a, b)$ as the meet in the divisibility lattice and anchors unique factorization.",
+    "example": "The common divisors of $(252, 105)$ are $\\{1, 3, 7, 21\\}$, all dividing $21$.",
+    "role": "Primary certified theorem of this demo site.",
+    "source": "`Challenge/Main.lean` & `comparator/main.json`."
+  },
+  {
+    "id": "conj-euclid-lemma",
+    "ref": "Prop 2.1",
+    "kind": "theorem",
+    "layer": 2,
+    "title": "Coprime Divisibility Corollary (Pending Proof)",
+    "summary": "If gcd(a, b) = 1 and a | bc then a | c; demonstrates a stated-only branch.",
+    "dependsOn": ["lem-gcd-step"],
+    "statement": "If $a, b, c \\in \\mathbb{N}$ satisfy $\\gcd(a, b) = 1$ and $a \\mid bc$, then $a \\mid c$.",
+    "intuition": "Deliberately kept with `sorry` in Lean to demonstrate honest visual separation between certified theorems and pending corollaries.",
+    "example": "$\\gcd(5, 12) = 1$ and $5 \\mid 12 \\times 15 = 180$ implies $5 \\mid 15$.",
+    "role": "Downstream Euclid’s Lemma; formalized as statement only (status: stated).",
+    "source": "Euclid’s Elements VII.30; `Challenge/Main.lean` (contains sorry)."
+  }
+]

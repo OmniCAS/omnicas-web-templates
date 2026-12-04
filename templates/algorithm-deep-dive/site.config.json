@@ -1,0 +1,22 @@
+{
+  "template": "algorithm-deep-dive",
+  "slug": "algorithm-deep-dive-demo",
+  "repository": "OmniCAS/algorithm-deep-dive-demo",
+  "checkedAt": "2026-12-04",
+  "brand": {
+    "zh": {
+      "name": "算法问题深入模板",
+      "subtitle": "数学原理 · 逐算法拆解 · 在线实验",
+      "footer": "OmniCAS · 算法问题深入模板"
+    },
+    "en": {
+      "name": "Algorithm Deep-Dive Template",
+      "subtitle": "Mathematical Principles · Algorithms · Interactive Lab",
+      "footer": "OmniCAS · Algorithm Deep-Dive Template"
+    }
+  },
+  "lean": {
+    "dir": "lean",
+    "defaultBranch": "main"
+  }
+}
