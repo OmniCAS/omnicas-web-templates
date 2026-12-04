@@ -18,7 +18,8 @@ http.createServer(async (req, res) => {
   const full = path.resolve(distDir, rel);
   if (!full.startsWith(distDir)) return res.writeHead(403).end('Forbidden');
   try {
+    const body = await fs.readFile(full);
     res.writeHead(200, {'Content-Type': MIME[path.extname(full)] || 'application/octet-stream', 'Cache-Control': 'no-store'});
-    res.end(await fs.readFile(full));
-  } catch { res.writeHead(404).end('Not found'); }
+    res.end(body);
+  } catch { if (!res.headersSent) res.writeHead(404).end('Not found'); }
 }).listen(port, host, () => console.log(`Template 3 (domain-catalog): http://${host}:${port}`));

@@ -12,7 +12,7 @@ export function proofDagHTML(concepts, formalization, {title, note} = {}) {
     layers.get(l).push(c);
   }
   const cols = [...layers.keys()].sort((a, b) => a - b);
-  const colW = 220, gapX = 76, boxH = 68, gapY = 26, padX = 18, padY = 18;
+  const colW = 248, gapX = 66, boxH = 68, gapY = 26, padX = 14, padY = 18;
   const maxRows = Math.max(...cols.map(k => layers.get(k).length), 1);
   const W = padX * 2 + cols.length * colW + Math.max(0, cols.length - 1) * gapX;
   const H = padY * 2 + maxRows * boxH + Math.max(0, maxRows - 1) * gapY;
@@ -46,7 +46,7 @@ export function proofDagHTML(concepts, formalization, {title, note} = {}) {
     const p = pos.get(c.id);
     const st = statusOf(c.id);
     const stLabel = STATUS_META[st] ? tr(STATUS_META[st].zh, STATUS_META[st].en) : st;
-    const shortTitle = c.title.length > 22 ? `${c.title.slice(0, 21)}…` : c.title;
+    const shortTitle = c.title.length > 28 ? `${c.title.slice(0, 27)}…` : c.title;
     return `<a href="#/concept/${e(c.id)}" class="dag-node st-${e(st)}">
       <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"/>
       <text x="${p.x + 12}" y="${p.y + 20}" class="dag-ref">${e(c.ref)}</text>
